@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طيف — اخلط ضوء وشوف اللون والتباين | Eng Amer Karim · AK125</title>
+<meta name="description" content="طيف: اخلط أحمر وأخضر وأزرق زي الضوء، وشوف اللون الناتج والكود، وقد إيه يبان النص عليه (تباين WCAG) — بأرقام حقيقية.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#eef2f7; --dim:#9aa6b6; --line:rgba(255,255,255,.14);
+    --bg:#08090c; --bg2:#0e1016;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:linear-gradient(180deg,var(--bg) 0%, var(--bg2) 60%, #06070a 100%);
+    color:var(--ink); min-height:100vh;
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:#9fd8ff; text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.site{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:13px clamp(14px,4vw,42px);
+    border-bottom:1px solid var(--line); background:rgba(6,7,10,.86); backdrop-filter:blur(9px);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-size:15px}
+  .brand .seal{
+    width:30px;height:30px;border-radius:50%; display:grid; place-items:center;
+    background:conic-gradient(#ff4d4d,#ffe14d,#4dff88,#4de1ff,#6a4dff,#ff4dd2,#ff4d4d);
+    color:#0a0a0a; font-weight:800; font-size:11px;
+  }
+  nav.top{display:flex; gap:4px; flex-wrap:wrap}
+  nav.top a{font-size:13px; color:var(--dim); padding:6px 10px; border-radius:8px}
+  nav.top a:hover{color:var(--ink); background:rgba(255,255,255,.08); text-decoration:none}
+
+  .scene-wrap{padding:clamp(10px,2vw,18px) clamp(10px,3vw,30px) 0}
+  #scene{width:100%; height:clamp(140px,20vw,195px); display:block; border-radius:14px; border:1px solid var(--line); background:#05060a}
+  .scene-cap{display:flex; justify-content:space-between; gap:12px; padding:8px 4px 0; font-size:12.5px; color:var(--dim)}
+
+  main{max-width:1060px; margin:0 auto; padding:0 clamp(12px,3vw,24px) 60px}
+  .hero{padding:clamp(16px,3.4vw,30px) 0 4px; text-align:center}
+  h1{font-size:clamp(30px,5.6vw,50px); margin:0 0 10px; font-weight:800;
+     background:linear-gradient(90deg,#ff5b5b,#ffd75b,#5bff9b,#5bd8ff,#9b7bff);
+     -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p{margin:0 auto; max-width:630px; color:var(--dim); font-size:clamp(14px,2.1vw,16.5px); line-height:1.95}
+
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; align-items:start}
+  @media (max-width:860px){ .cols{grid-template-columns:1fr} }
+
+  .panel{padding:clamp(14px,2.6vw,20px); border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.04)}
+  .panel h2{font-size:13.5px; margin:0 0 10px; color:#9fd8ff; letter-spacing:.3px}
+  .slider{margin-top:14px}
+  .slider .top{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px}
+  .slider .top b{font-family:ui-monospace,monospace}
+  input[type=range]{width:100%; height:22px; -webkit-appearance:none; appearance:none; background:transparent}
+  input[type=range]::-webkit-slider-runnable-track{height:10px; border-radius:6px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:20px; height:20px; border-radius:50%;
+    background:#fff; border:2px solid #0a0a0a; margin-top:-5px; cursor:pointer}
+  #rIn::-webkit-slider-runnable-track{background:linear-gradient(90deg,#000,#f00)}
+  #gIn::-webkit-slider-runnable-track{background:linear-gradient(90deg,#000,#0f0)}
+  #bIn::-webkit-slider-runnable-track{background:linear-gradient(90deg,#000,#00f)}
+  input[type=range]::-moz-range-track{height:10px; border-radius:6px; background:#222}
+  .row{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{cursor:pointer; font-family:inherit; font-size:13px; padding:7px 12px; border-radius:999px;
+        border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ink)}
+  .chip:hover{background:rgba(255,255,255,.12)}
+  .btn{cursor:pointer; font-family:inherit; font-size:14px; font-weight:700; padding:10px 18px; border-radius:10px;
+       border:1px solid rgba(255,255,255,.3); color:#0a0a0a; background:linear-gradient(180deg,#ffffff,#cfd6e2)}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line); font-weight:500; font-size:13px; padding:8px 13px}
+
+  .swatch{border-radius:14px; border:1px solid var(--line); overflow:hidden}
+  .swatch .fill{height:150px; display:grid; place-items:center; font-size:22px; font-weight:800; letter-spacing:.5px}
+  .swatch .codes{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line)}
+  .swatch .codes div{background:#0b0d12; padding:10px; font-family:ui-monospace,monospace; font-size:13px; text-align:center}
+  .swatch .codes small{display:block; color:var(--dim); font-size:10.5px; margin-bottom:3px; font-family:inherit}
+
+  .contrast{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+  .ccard{border-radius:12px; border:1px solid var(--line); padding:12px; text-align:center}
+  .ccard b{display:block; font-size:20px; font-family:ui-monospace,monospace}
+  .ccard span{font-size:11.5px; color:var(--dim)}
+  .verdict{margin-top:8px; font-size:12px; font-weight:700}
+  .ok{color:#6fe0a8}
+  .no{color:#f08a8a}
+
+  #mix{width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line); background:#05060a}
+
+  section.about{margin-top:30px}
+  section.about h2{font-size:17px; color:#9fd8ff; margin:0 0 10px}
+  section.about p{color:var(--dim); line-height:1.95; font-size:14.5px; margin:0 0 10px}
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px}
+  .card{padding:15px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+  .card b{display:block; margin-bottom:6px; font-size:14px}
+  .card span{color:var(--dim); font-size:13px; line-height:1.85}
+
+  footer.site{
+    border-top:1px solid var(--line); padding:22px clamp(14px,4vw,42px);
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
+    color:var(--dim); font-size:13px;
+  }
+  footer.site .links{display:flex; gap:14px; flex-wrap:wrap}
+  .toast{position:fixed; inset-inline:0; bottom:20px; margin:auto; width:max-content; max-width:90vw;
+    padding:10px 18px; border-radius:999px; font-size:14px; z-index:60; pointer-events:none;
+    background:rgba(8,10,14,.96); border:1px solid var(--line); color:var(--ink);
+    opacity:0; transform:translateY(10px); transition:.25s}
+  .toast.on{opacity:1; transform:none}
+  @media (max-width:560px){ .brand .txt{display:none} .contrast{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <div class="seal">AK</div>
+    <span class="txt">Eng Amer Karim · AK125</span>
+    <span style="color:#9fd8ff; font-weight:700">طيف</span>
+  </div>
+  <nav class="top">
+    <a href="#mixer">الخلط</a>
+    <a href="#result">النتيجة</a>
+    <a href="#about">عن المشروع</a>
+  </nav>
+</header>
+
+<div class="scene-wrap">
+  <canvas id="scene" aria-label="مشهد: منشور زجاجي بيفرّق النور لطيف ألوان على حيطة ضلمة"></canvas>
+  <div class="scene-cap">
+    <span>منشور بيقسّم النور: أحمر وأخضر وأزرق — ولما يتجمعوا يبقوا أبيض</span>
+    <span id="clock">—</span>
+  </div>
+</div>
+
+<main>
+  <div class="hero">
+    <h1>طيف</h1>
+    <p>اخلط أحمر وأخضر وأزرق زي الضوء بالظبط (مش زي الألوان الملوّنة)، وشوف اللون الناتج وكوده، وقد إيه النص يبان عليه بتباين WCAG الحقيقي.</p>
+  </div>
+
+  <div class="cols">
+    <section class="panel" id="mixer">
+      <h2>1) اخلط الضوء</h2>
+      <div class="slider">
+        <div class="top"><span>أحمر R</span><b id="rv">255</b></div>
+        <input type="range" id="rIn" min="0" max="255" value="90">
+      </div>
+      <div class="slider">
+        <div class="top"><span>أخضر G</span><b id="gv">255</b></div>
+        <input type="range" id="gIn" min="0" max="255" value="140">
+      </div>
+      <div class="slider">
+        <div class="top"><span>أزرق B</span><b id="bv">255</b></div>
+        <input type="range" id="bIn" min="0" max="255" value="200">
+      </div>
+
+      <h2 style="margin-top:18px">ألوان جاهزة</h2>
+      <div class="row" id="presets"></div>
+
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="copyBtn">انسخ الكود</button>
+        <button class="btn ghost" id="randBtn">لون عشوائي</button>
+        <button class="btn ghost" id="soundBtn" aria-pressed="true">الصوت: مفتوح</button>
+      </div>
+    </section>
+
+    <section id="result">
+      <div class="swatch">
+        <div class="fill" id="fill">—</div>
+        <div class="codes">
+          <div><small>HEX</small><span id="hexv">—</span></div>
+          <div><small>RGB</small><span id="rgbv">—</span></div>
+          <div><small>HSL</small><span id="hslv">—</span></div>
+        </div>
+      </div>
+
+      <div class="contrast">
+        <div class="ccard" id="cwCard">
+          <b id="cwRatio">—</b>
+          <span>تباين مع الأبيض</span>
+          <div class="verdict" id="cwVerdict"></div>
+        </div>
+        <div class="ccard" id="cbCard">
+          <b id="cbRatio">—</b>
+          <span>تباين مع الأسود</span>
+          <div class="verdict" id="cbVerdict"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <canvas id="mix" width="560" height="300" aria-label="خلط الضوء: تلات دواير أحمر وأخضر وأزرق"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <section class="about" id="about">
+    <h2>عن طيف</h2>
+    <p>طيف بيخلط ضوء مش حبر: الأحمر والأخضر والأزرق بيتجمعوا (Additive)، فلما التلاتة يبقوا 255 النتيجة أبيض — عكس الألوان الملوّنة اللي بتغمق لما تخلطها. التباين محسوب بمعادلة WCAG الحقيقية: تحويل كل قناة لخطّي، ثم الإضاءة النسبية (0.2126 R + 0.7152 G + 0.0722 B)، ثم النسبة (الأفتح + 0.05) ÷ (الأغمق + 0.05).</p>
+    <div class="grid3">
+      <div class="card"><b>خلط ضوء</b><span>زي شاشة، مش زي دهان — النتيجة بتفتح مش بتغمق.</span></div>
+      <div class="card"><b>تباين حقيقي</b><span>أرقام WCAG مع حكم AA وAAA للنص العادي والكبير.</span></div>
+      <div class="card"><b>كود جاهز</b><span>HEX وRGB وHSL بزرار نسخ واحد.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div>Eng Amer Karim · AK125</div>
+  <div class="links">
+    <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    <a href="https://github.com/amerkarim114-hab" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/amer_karim181/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var state = { r:90, g:140, b:200 };
+  var soundOn = true;
+  var PRESETS = [
+    { n:"ليل", r:16, g:18, b:28 },
+    { n:"سماء", r:64, g:150, b:230 },
+    { n:"نعناع", r:90, g:220, b:170 },
+    { n:"شمعة", r:245, g:196, b:110 },
+    { n:"ورد", r:224, g:120, b:150 },
+    { n:"بنفسج", r:140, g:110, b:230 }
+  ];
+
+  var elToast = document.getElementById("toast");
+  var mixC = document.getElementById("mix");
+  var mctx = mixC.getContext("2d");
+
+  function toast(t){
+    elToast.textContent = t;
+    elToast.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ elToast.classList.remove("on"); }, 1600);
+  }
+  var actx = null;
+  function beep(f, d){
+    if (!soundOn) return;
+    try{
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.value = f || 520;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.05, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.2));
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + (d || 0.22));
+    }catch(e){}
+  }
+
+  function hex(r, g, b){
+    return "#" + [r,g,b].map(function(v){
+      var s = Math.max(0, Math.min(255, Math.round(v))).toString(16);
+      return s.length === 1 ? "0" + s : s;
+    }).join("").toUpperCase();
+  }
+  function srgbToLin(c){
+    var s = c / 255;
+    return s <= 0.03928 ? s/12.92 : Math.pow((s + 0.055)/1.055, 2.4);
+  }
+  function luminance(r, g, b){
+    return 0.2126*srgbToLin(r) + 0.7152*srgbToLin(g) + 0.0722*srgbToLin(b);
+  }
+  function contrast(l1, l2){
+    var a = Math.max(l1, l2), b = Math.min(l1, l2);
+    return (a + 0.05) / (b + 0.05);
+  }
+  function toHSL(r, g, b){
+    var R = r/255, G = g/255, B = b/255;
+    var max = Math.max(R,G,B), min = Math.min(R,G,B);
+    var h = 0, s = 0, l = (max + min)/2;
+    var d = max - min;
+    if (d !== 0){
+      s = l > 0.5 ? d/(2 - max - min) : d/(max + min);
+      if (max === R) h = ((G - B)/d) % 6;
+      else if (max === G) h = (B - R)/d + 2;
+      else h = (R - G)/d + 4;
+      h *= 60;
+      if (h < 0) h += 360;
+    }
+    return { h: Math.round(h), s: Math.round(s*100), l: Math.round(l*100) };
+  }
+  function verdict(ratio){
+    if (ratio >= 7) return { txt:"AAA ✓ (نص عادي)", ok:true };
+    if (ratio >= 4.5) return { txt:"AA ✓ (نص عادي)", ok:true };
+    if (ratio >= 3) return { txt:"AA للنص الكبير بس", ok:false };
+    return { txt:"مش كفاية", ok:false };
+  }
+
+  function render(){
+    var r = state.r, g = state.g, b = state.b;
+    var hx = hex(r, g, b);
+    var L = luminance(r, g, b);
+    var cw = contrast(L, 1);
+    var cb = contrast(L, 0);
+    var hsl = toHSL(r, g, b);
+
+    document.getElementById("rv").textContent = r;
+    document.getElementById("gv").textContent = g;
+    document.getElementById("bv").textContent = b;
+    document.getElementById("rIn").value = r;
+    document.getElementById("gIn").value = g;
+    document.getElementById("bIn").value = b;
+
+    var fill = document.getElementById("fill");
+    fill.style.background = hx;
+    fill.textContent = hx;
+    fill.style.color = cw > cb ? "#ffffff" : "#0a0a0a";
+
+    document.getElementById("hexv").textContent = hx;
+    document.getElementById("rgbv").textContent = r + "," + g + "," + b;
+    document.getElementById("hslv").textContent = hsl.h + "° " + hsl.s + "% " + hsl.l + "%";
+
+    document.getElementById("cwRatio").textContent = cw.toFixed(2) + ":1";
+    document.getElementById("cbRatio").textContent = cb.toFixed(2) + ":1";
+    var vw = verdict(cw), vb = verdict(cb);
+    var cwV = document.getElementById("cwVerdict");
+    cwV.textContent = vw.txt; cwV.className = "verdict " + (vw.ok ? "ok" : "no");
+    var cbV = document.getElementById("cbVerdict");
+    cbV.textContent = vb.txt; cbV.className = "verdict " + (vb.ok ? "ok" : "no");
+
+    drawMix(r, g, b);
+  }
+
+  function drawMix(r, g, b){
+    var W = mixC.width, H = mixC.height;
+    mctx.clearRect(0, 0, W, H);
+    mctx.fillStyle = "#05060a"; mctx.fillRect(0, 0, W, H);
+
+    var cx = W/2, cy = H/2, R = Math.min(W, H) * 0.30;
+    var off = R * 0.55;
+
+    mctx.globalCompositeOperation = "lighter";
+    [[-off*0.9, -off*0.5, r, 0, 0], [off*0.9, -off*0.5, 0, g, 0], [0, off*0.9, 0, 0, b]].forEach(function(c){
+      var grad = mctx.createRadialGradient(cx + c[0], cy + c[1], 2, cx + c[0], cy + c[1], R);
+      grad.addColorStop(0, "rgba(" + c[2] + "," + c[3] + "," + c[4] + ",0.95)");
+      grad.addColorStop(0.65, "rgba(" + c[2] + "," + c[3] + "," + c[4] + ",0.55)");
+      grad.addColorStop(1, "rgba(" + c[2] + "," + c[3] + "," + c[4] + ",0)");
+      mctx.fillStyle = grad;
+      mctx.beginPath(); mctx.arc(cx + c[0], cy + c[1], R, 0, Math.PI*2); mctx.fill();
+    });
+    mctx.globalCompositeOperation = "source-over";
+
+    mctx.direction = "rtl";
+    mctx.textAlign = "center";
+    mctx.fillStyle = "rgba(238,242,247,0.45)";
+    mctx.font = "600 13px 'Segoe UI', Tahoma, sans-serif";
+    mctx.fillText("R + G + B = " + hex(r, g, b), W/2, H - 12);
+    mctx.fillText("Eng Amer Karim · AK125", W/2, 20);
+  }
+
+  ["r","g","b"].forEach(function(k){
+    var id = k + "In";
+    document.getElementById(id).addEventListener("input", function(){
+      state[k] = Number(this.value);
+      render();
+    });
+  });
+
+  PRESETS.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = p.n;
+    b.style.borderColor = hex(p.r, p.g, p.b);
+    b.addEventListener("click", function(){
+      state.r = p.r; state.g = p.g; state.b = p.b;
+      render(); beep(600, 0.14);
+    });
+    document.getElementById("presets").appendChild(b);
+  });
+
+  document.getElementById("randBtn").addEventListener("click", function(){
+    state.r = Math.floor(Math.random()*256);
+    state.g = Math.floor(Math.random()*256);
+    state.b = Math.floor(Math.random()*256);
+    render(); beep(520, 0.16);
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var hx = hex(state.r, state.g, state.b);
+    var txt = "طيف — Eng Amer Karim · AK125\n" +
+      "HEX " + hx + "\n" +
+      "RGB " + state.r + ", " + state.g + ", " + state.b + "\n" +
+      "تباين مع الأبيض: " + document.getElementById("cwRatio").textContent + "\n" +
+      "تباين مع الأسود: " + document.getElementById("cbRatio").textContent;
+    function ok(){ toast("الكود اتنسخ"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fb(txt, ok); });
+    } else fb(txt, ok);
+  });
+  function fb(txt, ok){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); ok(); }catch(e){ toast("مش قادر ينسخ من المتصفح ده"); }
+    document.body.removeChild(ta);
+  }
+
+  var sBtn = document.getElementById("soundBtn");
+  sBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    sBtn.textContent = "الصوت: " + (soundOn ? "مفتوح" : "مقفول");
+    sBtn.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) beep(660, 0.12);
+  });
+
+  function tick(){
+    var d = new Date();
+    document.getElementById("clock").textContent =
+      String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- scene: prism splitting light ---------- */
+  var cv = document.getElementById("scene");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var raf = 0, t0 = performance.now();
+
+  function size(){
+    var r = cv.getBoundingClientRect();
+    W = Math.max(320, Math.round(r.width));
+    H = Math.max(130, Math.round(r.height));
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+  }
+
+  function draw(now){
+    var t = (now - t0)/1000;
+    ctx.clearRect(0,0,W,H);
+
+    var bg = ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#05060a"); bg.addColorStop(1,"#0b0d13");
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+    /* white beam from the left */
+    var sx = W*0.06, sy = H*0.42, px = W*0.40, py = H*0.46;
+    var beam = ctx.createLinearGradient(sx, sy, px, py);
+    beam.addColorStop(0, "rgba(255,255,255,0.75)");
+    beam.addColorStop(1, "rgba(255,255,255,0.25)");
+    ctx.strokeStyle = beam; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(px, py); ctx.stroke();
+
+    /* prism */
+    ctx.beginPath();
+    ctx.moveTo(px, py - H*0.22);
+    ctx.lineTo(px + W*0.10, py + H*0.16);
+    ctx.lineTo(px - W*0.10, py + H*0.16);
+    ctx.closePath();
+    var pg = ctx.createLinearGradient(px - W*0.1, py, px + W*0.1, py);
+    pg.addColorStop(0, "rgba(190,220,255,0.22)");
+    pg.addColorStop(0.5, "rgba(240,250,255,0.42)");
+    pg.addColorStop(1, "rgba(190,220,255,0.22)");
+    ctx.fillStyle = pg; ctx.fill();
+    ctx.strokeStyle = "rgba(220,240,255,0.65)"; ctx.lineWidth = 2; ctx.stroke();
+
+    /* spectrum fan */
+    var colors = ["#ff3b3b","#ff9a3b","#ffe23b","#5bff7a","#3bd8ff","#6b6bff","#c06bff"];
+    var ex = px + W*0.10, ey = py + H*0.16;
+    colors.forEach(function(c, i){
+      var ang = -0.35 + i*0.115 + Math.sin(t*0.6 + i)*0.004;
+      var len = W*0.52;
+      var g2 = ctx.createLinearGradient(ex, ey, ex + Math.cos(ang)*len, ey + Math.sin(ang)*len);
+      g2.addColorStop(0, c);
+      g2.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.strokeStyle = g2; ctx.lineWidth = 5; ctx.globalAlpha = 0.75;
+      ctx.beginPath(); ctx.moveTo(ex, ey);
+      ctx.lineTo(ex + Math.cos(ang)*len, ey + Math.sin(ang)*len);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+
+    /* glow around the prism */
+    var gl = ctx.createRadialGradient(px, py, 4, px, py, W*0.22);
+    gl.addColorStop(0, "rgba(200,230,255,0.18)");
+    gl.addColorStop(1, "rgba(200,230,255,0)");
+    ctx.fillStyle = gl;
+    ctx.beginPath(); ctx.arc(px, py, W*0.22, 0, Math.PI*2); ctx.fill();
+
+    /* dust */
+    for (var i = 0; i < 18; i++){
+      var dx = (i*137 + t*8) % W;
+      var dy = H*0.1 + ((i*71) % Math.max(30, H*0.6));
+      ctx.beginPath(); ctx.arc(dx, dy, 1, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(220,240,255," + (0.04 + 0.12*Math.abs(Math.sin(t + i))).toFixed(2) + ")";
+      ctx.fill();
+    }
+
+    var vig = ctx.createRadialGradient(W/2,H*0.5,H*0.3,W/2,H*0.5,H*1.05);
+    vig.addColorStop(0,"rgba(0,0,0,0)"); vig.addColorStop(1,"rgba(0,0,0,0.6)");
+    ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", function(){
+    cancelAnimationFrame(raf); size(); raf = requestAnimationFrame(draw);
+  });
+  size(); raf = requestAnimationFrame(draw);
+
+  /* test hook */
+  window.__tayf = {
+    state: state,
+    presets: PRESETS.map(function(p){ return p.n; }),
+    set: function(r, g, b){
+      state.r = r; state.g = g; state.b = b;
+      render();
+      return this.read();
+    },
+    read: function(){
+      var L = luminance(state.r, state.g, state.b);
+      return {
+        hex: hex(state.r, state.g, state.b),
+        rgb: [state.r, state.g, state.b],
+        luminance: Number(L.toFixed(4)),
+        contrastWhite: Number(contrast(L, 1).toFixed(2)),
+        contrastBlack: Number(contrast(L, 0).toFixed(2)),
+        hsl: toHSL(state.r, state.g, state.b)
+      };
+    },
+    luminance: luminance,
+    contrast: contrast
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
